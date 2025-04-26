@@ -1,1 +1,1 @@
-Welcome to the opponentAI wiki!
+Home Page for my Github Wiki. Will provide TTT information later.
