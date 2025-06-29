@@ -23,27 +23,26 @@ Each AI character can be customized using three parameters that influence its be
 * AggressionLevel (range: 0 to 1): This controls how likely the AI is to attack the enemy. A higher value makes the AI more aggressive, increasing its tendency to engage in offensive actions.
 * CourageLevel (range: 0 to 1): This determines the AI’s willingness to stay in a fight when its health is low. A higher value means the AI is braver and more likely to keep fighting despite low health. A lower value makes the AI more cautious, increasing the chance it will retreat to avoid defeat.
 * TacticalLevel (range: 0 to 1): This defines how smartly the AI switches between offense and defense. A higher value means the AI is more tactical, frequently adapting its strategy based on the situation — switching between attacking and defending as needed.
+* CoordinationLevel (range: 0 to 1): This determines how effectively the AI collaborates with nearby allies. A higher value increases the AI's tendency to coordinate movements and attacks with other enemies, such as flanking or supporting allies in combat.
 
 ## Notes
 
-* Each test will run for 30 seconds, and the graph will display the amount of time spent in each state.
-* Each test will show 2 graphs with their own parameters to explain and compare the result we got.
+* Each test will run until one enemy is dead.
 * The enemy is not controlled by the player and can influence these tests.
 * AI can change his current state each 1.20 second.
 
-## Testing: AI with High Aggression Level
+## Testing: AI with High Aggression Level vs AI with low Aggression Level
 
-### Graph 1:
-![High AggressionLevel](https://github.com/user-attachments/assets/2b0f3f2e-330f-47d4-889f-30e15fdd5308)
-![Capture d'écran 2025-05-05 113246](https://github.com/user-attachments/assets/b91861dc-8139-4e4a-88fb-afb91f1755f2)
+### Graph:
+![image](https://github.com/user-attachments/assets/ae76a732-d03e-4cff-b42b-8f3e529202c9)
 
-### Graph 2:
-![High AggressionLevel (1)](https://github.com/user-attachments/assets/cb0fac72-02ca-4fd2-9984-be99eb9a1186)
-![Capture d'écran 2025-05-05 114012](https://github.com/user-attachments/assets/1d9373e7-fa78-4bf1-87db-238af761713c)
+### Stats:
+![image](https://github.com/user-attachments/assets/b564d86e-1d6f-4974-94eb-98c5acb57b73)
+![image](https://github.com/user-attachments/assets/1c675aac-6056-46de-bb83-269dd1ccdc51)
 
 ### Analysis:
 
-The first graph shows us that with a low tacticalLevel, the AI ​​is more reluctant to change its behavior and will tend to attack much more often than anything else. However, the second graph shows us that by increasing the tacticalLevel, the AI ​​will now change states more often in order to adapt to different behaviors that could be performed by the enemy.
+The first graph illustrates that a Bokoblin with a low `tacticalLevel` exhibits a highly predictable and aggressive behavior, predominantly favoring the `Attacking` state and rarely switching to defensive or strategic maneuvers, which leaves it vulnerable to counters like stuns or blocked attacks, as seen in the high `timeInStunned` for the losing Bokoblin on the right. In contrast, the second graph demonstrates that the winning Bokoblin, configured with a high `aggressionLevel` and a balanced `tacticalLevel`, frequently alternates between `Attacking`, `Chasing`, and `Defensive` states, allowing it to adapt dynamically to the enemy’s actions, capitalize on opportunities to deal damage, and mitigate incoming attacks through timely dodges or blocks, ultimately securing its victory by maintaining higher health and exploiting the opponent’s over-aggressive tendencies.
 
 ## Testing: AI with Low Aggression Level
 
