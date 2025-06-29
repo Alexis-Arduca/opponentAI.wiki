@@ -31,7 +31,9 @@ Each AI character can be customized using three parameters that influence its be
 * The enemy is not controlled by the player and can influence these tests.
 * AI can change his current state each 1.20 second.
 
-## Testing: AI with High Aggression Level vs AI with low Aggression Level
+## Testing 1: AI with High Aggression Level vs AI with low Aggression Level
+
+The first test compares a highly aggressive Bokoblin with a high `aggressionLevel` and moderate `tacticalLevel` against a more defensive Bokoblin with lower `aggressionLevel` and higher `tacticalLevel`, aiming to assess how aggressive tendencies and strategic adaptability impact combat performance in a one-on-one scenario.
 
 ### Graph:
 ![image](https://github.com/user-attachments/assets/ae76a732-d03e-4cff-b42b-8f3e529202c9)
@@ -44,16 +46,17 @@ Each AI character can be customized using three parameters that influence its be
 
 The bar graph comparing the time spent in each state by the two Bokoblins reveals that the winning Bokoblin, characterized by a high `aggressionLevel`, predominantly occupied the `Attacking` and `Chasing` states, enabling it to relentlessly pursue and deal consistent damage to its opponent, while its moderate `tacticalLevel` allowed occasional shifts to `Defensive` to mitigate critical hits, resulting in lower `timeInStunned` and sustained health throughout the combat. Conversely, the losing Bokoblin on the right, with a lower `aggressionLevel` and likely higher `tacticalLevel`, spent significant time in the `Defensive` and `Recovering` states, attempting to adapt to the aggressive onslaught but failing to capitalize on offensive opportunities, as evidenced by its higher `timeInStunned` due to frequent interruptions from the winner’s heavy or charge attacks, ultimately leading to its defeat.
 
-## Testing: AI with Low Aggression Level
+## Testing 2: AI with max Tactical Level and min Aggresion Level VS AI with min Tactical Level and Max Aggresion Level
 
-### Graph 1:
-![Low AggressionLevel](https://github.com/user-attachments/assets/61facb08-da7b-463f-a018-7c1f391806f2)
-![Capture d'écran 2025-05-05 114754](https://github.com/user-attachments/assets/0da5a2da-631b-41e6-a87b-93cdb312fc2c)
+This test pits a highly aggressive Bokoblin with an `aggressionLevel` of 1 and a `tacticalLevel` of 0 against a purely defensive Bokoblin with an `aggressionLevel` of 0 and a `tacticalLevel` of 1, designed to evaluate how extreme tactical adaptability influences combat outcomes compared to unrelenting offensive behavior.
 
-### Graph 2:
-![Low AggressionLevel (1)](https://github.com/user-attachments/assets/ddfbeef6-5814-46e2-89be-d5bcb0d83908)
-![Capture d'écran 2025-05-05 120128](https://github.com/user-attachments/assets/05489894-1adf-45d7-8752-048d03d194e1)
+### Graph:
+![image](https://github.com/user-attachments/assets/57a3526c-15d2-44fb-a9eb-848458de8a92)
+
+### Stats:
+![image](https://github.com/user-attachments/assets/987b08ba-693b-4b19-a3d5-ffd99edd2f1c)
+![image](https://github.com/user-attachments/assets/0f7370ea-93fe-42e7-9d2d-3ecaa9d8c746)
 
 ### Analysis:
 
-Both test use a tacticalLevel > 5 because it's more relevant for the low aggressionLevel test. These tests show the importance of the tacticalLevel because it allow the AI to switch between the different stats. The first graph shows a balance between attack and defense even if the attack is quite the majority (theoretically the chasing state is an attack but the enemy is not yet in range). But the second graph show a more defensive AI and will more attack when the enemy is close to him and not just chasing him a lot.
+The bar graph comparing the time spent in each state by the two Bokoblins in this test clearly demonstrates that the defensive Bokoblin, configured with an `aggressionLevel` of 0 and a `tacticalLevel` of 1, overwhelmingly secured victory by spending significant time in the `Defensive` state, effectively utilizing its high tactical adaptability to block and dodge attacks, resulting in minimal `timeInStunned` and sustained health. In contrast, the aggressive Bokoblin, with an `aggressionLevel` of 1 and a `tacticalLevel` of 0, focused almost exclusively on the `Attacking` and `Chasing` states, leaving it vulnerable to counters and frequent stuns, which ultimately led to its rapid defeat despite its relentless offensive approach.
