@@ -31,6 +31,16 @@ Each AI character can be customized using three parameters that influence its be
 * The enemy is not controlled by the player and can influence these tests.
 * AI can change his current state each 1.20 second.
 
+## States Explanation:
+
+* **Chasing**: The `Chasing` state represents the Bokoblin actively pursuing its target, moving toward the enemy at a set speed (`moveSpeed`) while adjusting its path to avoid obstacles or flank strategically if allies are nearby and the `coordinationLevel` is high, ensuring it closes the distance to engage in combat or transition to the `Attacking` state when within range.
+
+* **Attacking**: In the `Attacking` state, the Bokoblin engages the target directly by selecting and performing one of three attack types (`QuickAttack`, `HeavyAttack`, or `ChargeAttack`) based on its `aggressionLevel`, `tacticalLevel`, and attack cooldowns, aiming to deal damage while risking exposure to counters or stuns, especially if it overcommits to aggressive actions.
+
+* **Defensive**: The `Defensive` state reflects the Bokoblin adopting a cautious approach, either retreating to maintain a safe distance (`safeDistance`), dodging incoming attacks with a chance based on its `tacticalLevel`, or attempting a feint to lure the enemy, reducing incoming damage by half and increasing survivability through strategic positioning and blocking.
+
+* **Recovering**: During the `Recovering` state, the Bokoblin pauses briefly after executing a heavy or charge attack, remaining stationary for a short duration (`recoveryTime`) to regain composure, leaving it temporarily vulnerable but allowing it to reassess its strategy and transition back to another state like `Chasing` or `Defensive` once recovered.
+
 ## Testing 1: AI with High Aggression Level vs AI with low Aggression Level
 
 The first test compares a highly aggressive Bokoblin with a high `aggressionLevel` and moderate `tacticalLevel` against a more defensive Bokoblin with lower `aggressionLevel` and higher `tacticalLevel`, aiming to assess how aggressive tendencies and strategic adaptability impact combat performance in a one-on-one scenario.
